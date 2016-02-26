@@ -50,7 +50,7 @@ The above algorithm would produce five APs
 {40 , 50 , 60 }
 ```
 
-## Edge Relaxation:
+### Edge Relaxation:
 
 So given a label **l = ([la, lb], lp, lc)** at node **u ∈ V** and an edge **e = (u, v) ∈ E** with **([ea, eb], ep, ec)**,
 the goal is to compute the respective label(s) at node v. We
@@ -89,3 +89,15 @@ dep       arr      cost
 [8:33,10:33], p=60min, c=2h48min
 [8:53,10:53], p=60min, c=2h38min
 ```
+### Label Joining
+
+Two labels `l = ([a, b], p, c)` and `l' = ([a', b'], p', c')`
+
+If **c = c'** and **p = p'** and  b + p = a' + k * p ≤ b'     (for any k)
+`lj = ([a, b'], p, c)`
+If **c = c'** and **p = p'** and  b + p = a' + k * p ≤ b'     (for any k)
+`lj = ([a, b'], p, c)`
+If **c = c'** and **p = p'** and  b + p = a' + k * p ≤ b'     (for any k)
+`lj = ([a, b'], p, c)`
+If **c = c'** and **p = p'** and  b + p = a' + k * p ≤ b'     (for any k)
+`lj = ([a, b'], p, c)`
