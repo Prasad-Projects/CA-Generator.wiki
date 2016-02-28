@@ -114,3 +114,16 @@ If **p = p'** and  **a = b** and **b' = a'**
 ```
 lj = ([a, b'], a' -b , c)
 ```
+### Experimental Evaluations
+
+Train networks compress much better than bus networks, reflecting the better synchronization of departures and arrivals for trains.
+The higher the frequency of connections, the higher the compression.
+Single departure times lead to lower compression. For these, the algorithm actually leads to more space consumption. 
+As a result, the best solution would be an hybrid solution in place, to take care of higher frequency connections as well as single departure connections.
+
+Even after the above caveat, for a longer period of time and a huge number of connections, the number of compressed connections is an order of magnitude smaller than original.
+
+However, there is another consideration alongside the compression. 
+Cost of access and queries is as important.
+Existing algorithms have been designed to utilize multiple cores as well. But the FREQ as of now has not been designed to utilize multiple cores fully. But this may not be a big disadvantage, as most of the practical scenarios, it is not favourable to utilize all cores fully, also, memory consumption would be higher.
+But, we could turn FREQ in an explicitly parallelizable algorithm by splitting the input interval into several time frames, e.g. 0:00-8:00, 8:00-18:00, 18:00-0:00 each valid for all considered operation days (in contrast to the other algorithms using e.g. a core per day)
