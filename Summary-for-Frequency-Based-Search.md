@@ -127,3 +127,18 @@ However, there is another consideration alongside the compression.
 Cost of access and queries is as important.
 Existing algorithms have been designed to utilize multiple cores as well. But the FREQ as of now has not been designed to utilize multiple cores fully. But this may not be a big disadvantage, as most of the practical scenarios, it is not favourable to utilize all cores fully, also, memory consumption would be higher.
 But, we could turn FREQ in an explicitly parallelizable algorithm by splitting the input interval into several time frames, e.g. 0:00-8:00, 8:00-18:00, 18:00-0:00 each valid for all considered operation days (in contrast to the other algorithms using e.g. a core per day)
+
+### Effect on Transfer Pattern
+
+[Paper on Transfer Pattern](https://ad.informatik.uni-freiburg.de/files/transferpatterns.pdf)
+The preprocessing time is hence the number of stations in the network (see Table 1) multiplied with the average time for a profile search for a single station in the network. The time taken backtracking is negligible. 
+
+Hub stations are added in TP, to reduce preprocessing time, by checking transfer patterns only between and until hubs. However this increases the query time considerably. However, for sufficiently fast queries, we do not need hub stations as majority of preprocessing time is spent doing a profile query for each station.
+
+### Conclusions
+
+The algorithm is going to be highly efficient for highly synchronized trips, as e.g. Tokyo or Shanghai. The paper however does not take care of delays in the model. One suggestion to incorporate delays is, allow negations in the frequency-labels, so e.g. 
+
+**from 8:00 to 16:00 every 15 minutes but not at 9:30 or not between 10:00 and 11:00**
+
+Such negations could add to an even better compression factor for cases when single departures are missing in long arithmetic progressions.
